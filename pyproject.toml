@@ -1,0 +1,20 @@
+[build-system]
+requires = ["setuptools>=68.0", "wheel"]
+build-backend = "setuptools.build_meta"
+
+[project]
+name = "drip-guard"
+version = "0.1.0"
+description = "Deterministic multi-turn cumulative PII leakage graph & local token re-hydration firewall for AI agents."
+readme = "README.md"
+requires-python = ">=3.10"
+dependencies = ["pydantic>=2.0", "networkx>=3.2", "rich>=13.0"]
+
+[project.optional-dependencies]
+dev = ["pytest>=8.0"]
+
+[project.scripts]
+drip-guard = "drip_guard.cli:main"
+
+[tool.setuptools.packages.find]
+where = ["src"]
