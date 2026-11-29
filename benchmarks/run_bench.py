@@ -16,10 +16,12 @@ def run_benchmark(num_sessions: int = 100) -> None:
         iban = f"AE07033123456789012{i:04d}"
         eid = f"784-1985-1234{i:03d}-9"
 
+        # Each individual turn stays below 0.70 alone, but combines across turns
         turns = [
             f"Check lease status for {name}.",
             f"Verify email {email} on file.",
-            f"Match IBAN {iban} with Emirates ID {eid}.",
+            f"Confirm escrow IBAN {iban}.",
+            f"Validate Emirates ID {eid}.",
         ]
 
         stateless_blocked = False

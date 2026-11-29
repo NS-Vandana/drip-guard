@@ -1,4 +1,4 @@
-import re
+﻿import re
 from dataclasses import dataclass
 from typing import List, Tuple
 from .models import EntityType
@@ -19,7 +19,7 @@ PATTERNS: List[Tuple[EntityType, re.Pattern[str]]] = [
     (EntityType.EMAIL, re.compile(r"\b[A-Za-z0-9._%+-]+@[A-Za-z0-9.-]+\.[A-Za-z]{2,}\b")),
     (EntityType.PHONE, re.compile(r"(?:\+971|00971|\+91|05\d)[\s-]?\d{2,3}[\s-]?\d{3}[\s-]?\d{3,4}\b")),
     (EntityType.CONTRACT_ID, re.compile(r"\b(?:EJ|RERA|INV)-\d{4,10}\b")),
-    (EntityType.PERSON, re.compile(r"\b(?:[A-Z][a-z]{2,15}(?:\s+(?:Al-|Bin\s+)?[A-Z][a-z]{2,15}){1,2})\b")),
+    (EntityType.PERSON, re.compile(r"\b[A-Z][a-z]{2,15}(?:\s+(?:Al-|Bin\s+)?[A-Z][a-z]{2,15}){1,2}\b")),
 ]
 
 IGNORED_TITLE_PHRASES = {
@@ -31,6 +31,10 @@ IGNORED_TITLE_PHRASES = {
     "Marina Gate",
     "Turn One",
     "Turn Two",
+    "His Emirates",
+    "Her Emirates",
+    "Attach Emirates",
+    "Emirates ID",
 }
 
 
