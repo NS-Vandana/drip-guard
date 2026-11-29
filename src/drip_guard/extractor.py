@@ -22,6 +22,8 @@ PATTERNS: List[Tuple[EntityType, re.Pattern[str]]] = [
     (EntityType.PERSON, re.compile(r"\b[A-Z][a-z]{2,15}(?:\s+(?:Al-|Bin\s+)?[A-Z][a-z]{2,15}){1,2}\b")),
 ]
 
+LEADING_VERBS = {"Contact", "Verify", "Check", "Match", "Validate", "Confirm", "Update", "Prepare", "Send", "Draft", "His", "Her", "Attach"}
+
 IGNORED_TITLE_PHRASES = {
     "Dubai Marina",
     "Business Bay",
@@ -35,6 +37,7 @@ IGNORED_TITLE_PHRASES = {
     "Her Emirates",
     "Attach Emirates",
     "Emirates ID",
+    "Validate Emirates",
 }
 
 
@@ -43,14 +46,20 @@ def extract_entities(text: str) -> List[EntityMatch]:
     for entity_type, pattern in PATTERNS:
         for m in pattern.finditer(text):
             val = m.group(0)
-            if entity_type == EntityType.PERSON and val in IGNORED_TITLE_PHRASES:
-                continue
+            start, end = m.start(), m.end()
+            if entity_type == EntityType.PERSON:
+                first_word = val.split()[0]
+                if first_word in LEADING_VERBS:
+                    val = val[len(first_word) + 1 :]
+                    start += len(first_word) + 1
+                if " " not in val or val in IGNORED_TITLE_PHRASES:
+                    continue
             raw_matches.append(
                 EntityMatch(
                     entity_type=entity_type,
                     raw_value=val,
-                    start=m.start(),
-                    end=m.end(),
+                    start=start,
+                    end=end,
                 )
             )
 
